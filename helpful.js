@@ -9,6 +9,26 @@
 }(typeof self !== 'undefined' ? self : this, function() {
 	const helpful = {};
 
+
+       // partitionObject #30
+ 
+    helpful.partitionObject = function(obj, predicate) {
+			return Object.entries(obj).reduce(
+				([pass, fail], [key, value]) => {
+				if (predicate(key, value)) {
+					pass[key] = value;
+				} else {
+					fail[key] = value;
+				}
+				return [pass, fail];
+				},
+				[{}, {}] 
+			);
+  };   
+
+
+
+
 	helpful.stringToArray = function(string) {
 		if(string == null) {
 			return "";
